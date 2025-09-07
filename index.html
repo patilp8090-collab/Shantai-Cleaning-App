@@ -36,35 +36,35 @@
             </section>
 
             <section class="services-grid">
-                <div class="service-card" data-service="residential">
+                <div class="service-card" onclick="selectService('residential')">
                     <div class="service-icon">🏠</div>
                     <h3>Residential Cleaning</h3>
                     <p>House cleaning & sanitization</p>
                     <div class="price-range">₹500 - ₹2000</div>
                 </div>
 
-                <div class="service-card" data-service="office">
+                <div class="service-card" onclick="selectService('office')">
                     <div class="service-icon">🏢</div>
                     <h3>Office Cleaning</h3>
                     <p>Commercial space cleaning</p>
                     <div class="price-range">₹1000 - ₹5000</div>
                 </div>
 
-                <div class="service-card" data-service="deepCleaning">
+                <div class="service-card" onclick="selectService('deepCleaning')">
                     <div class="service-icon">🧽</div>
                     <h3>Deep Cleaning</h3>
                     <p>Comprehensive cleaning packages</p>
                     <div class="price-range">₹1500 - ₹3000</div>
                 </div>
 
-                <div class="service-card" data-service="waterTank">
+                <div class="service-card" onclick="selectService('waterTank')">
                     <div class="service-icon">💧</div>
                     <h3>Water Tank Cleaning</h3>
                     <p>Chemical-free tank cleaning</p>
                     <div class="price-range">₹800 - ₹1500</div>
                 </div>
 
-                <div class="service-card" data-service="window">
+                <div class="service-card" onclick="selectService('window')">
                     <div class="service-icon">🪟</div>
                     <h3>Window Cleaning</h3>
                     <p>Interior & exterior windows</p>
@@ -87,73 +87,97 @@
     <!-- Service Details Screen -->
     <div id="service-details-screen" class="screen">
         <header class="app-header with-back">
-            <button class="back-btn" onclick="showScreen('home-screen')">←</button>
+            <button class="back-btn" onclick="showScreen('home-screen')">&larr;</button>
             <h1 id="service-title">Service Details</h1>
         </header>
-        
+
         <main class="main-content">
-            <div id="sub-services-list" class="sub-services">
-                <!-- Dynamically populated -->
-            </div>
-            
-            <div class="selected-services">
-                <h3>Selected Services</h3>
-                <div id="selected-services-list"></div>
-                <div class="total-estimate">
-                    <strong>Estimated Total: <span id="total-price">₹0</span></strong>
+            <section class="sub-services">
+                <div id="sub-services-list">
+                    <!-- Dynamically populated -->
                 </div>
-                <button class="btn btn--primary btn--full-width" onclick="proceedToBooking()">Proceed to Book</button>
-            </div>
+            </section>
+
+            <section class="selected-services" id="selected-services">
+                <h3>Selected Services</h3>
+                <div id="selected-services-list">
+                    <p>No services selected yet</p>
+                </div>
+                <div class="total-estimate" id="total-estimate" style="display: none;">
+                    <strong>Estimated Total: ₹0</strong>
+                </div>
+                <button class="btn btn--primary btn--full-width" id="proceed-booking" onclick="showScreen('booking-screen')" style="display: none;">
+                    Proceed to Booking
+                </button>
+            </section>
         </main>
     </div>
 
     <!-- Booking Screen -->
     <div id="booking-screen" class="screen">
         <header class="app-header with-back">
-            <button class="back-btn" onclick="goBackFromBooking()">←</button>
+            <button class="back-btn" onclick="showScreen('service-details-screen')">&larr;</button>
             <h1>Book Service</h1>
         </header>
-        
+
         <main class="main-content">
-            <form id="booking-form" class="booking-form">
+            <div class="booking-summary" id="booking-summary">
+                <h3>Booking Summary</h3>
+                <div id="booking-services-list">
+                    <!-- Selected services will appear here -->
+                </div>
+            </div>
+
+            <form class="booking-form" id="booking-form" onsubmit="handleBookingSubmit(event)">
                 <div class="form-group">
-                    <label class="form-label">Select Date</label>
-                    <input type="date" class="form-control" id="booking-date" required>
+                    <label class="form-label" for="customer-name">Full Name</label>
+                    <input type="text" id="customer-name" class="form-control" required>
                 </div>
 
                 <div class="form-group">
-                    <label class="form-label">Select Time Slot</label>
+                    <label class="form-label" for="customer-phone">Phone Number</label>
+                    <input type="tel" id="customer-phone" class="form-control" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="customer-address">Address</label>
+                    <textarea id="customer-address" class="form-control" rows="3" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="booking-date">Preferred Date</label>
+                    <input type="date" id="booking-date" class="form-control" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Preferred Time Slot</label>
                     <div class="time-slots" id="time-slots">
-                        <!-- Dynamically populated -->
+                        <div class="time-slot" onclick="selectTimeSlot(this, '9:00 AM - 11:00 AM')">
+                            9:00 AM - 11:00 AM
+                        </div>
+                        <div class="time-slot" onclick="selectTimeSlot(this, '11:00 AM - 1:00 PM')">
+                            11:00 AM - 1:00 PM
+                        </div>
+                        <div class="time-slot unavailable">
+                            1:00 PM - 3:00 PM (Unavailable)
+                        </div>
+                        <div class="time-slot" onclick="selectTimeSlot(this, '3:00 PM - 5:00 PM')">
+                            3:00 PM - 5:00 PM
+                        </div>
+                        <div class="time-slot" onclick="selectTimeSlot(this, '5:00 PM - 7:00 PM')">
+                            5:00 PM - 7:00 PM
+                        </div>
                     </div>
                 </div>
 
                 <div class="form-group">
-                    <label class="form-label">Your Name</label>
-                    <input type="text" class="form-control" id="customer-name" required>
+                    <label class="form-label" for="special-instructions">Special Instructions (Optional)</label>
+                    <textarea id="special-instructions" class="form-control" rows="2" placeholder="Any specific requirements or notes..."></textarea>
                 </div>
 
-                <div class="form-group">
-                    <label class="form-label">Phone Number</label>
-                    <input type="tel" class="form-control" id="customer-phone" required>
-                </div>
-
-                <div class="form-group">
-                    <label class="form-label">Complete Address</label>
-                    <textarea class="form-control" id="customer-address" rows="3" required></textarea>
-                </div>
-
-                <div class="form-group">
-                    <label class="form-label">Special Instructions (Optional)</label>
-                    <textarea class="form-control" id="special-instructions" rows="2"></textarea>
-                </div>
-
-                <div class="booking-summary">
-                    <h3>Booking Summary</h3>
-                    <div id="booking-summary-details"></div>
-                </div>
-
-                <button type="submit" class="btn btn--primary btn--full-width">Confirm Booking</button>
+                <button type="submit" class="btn btn--primary btn--full-width">
+                    Confirm Booking
+                </button>
             </form>
         </main>
     </div>
@@ -163,42 +187,39 @@
         <header class="app-header">
             <h1>Profile</h1>
         </header>
-        
+
         <main class="main-content">
-            <div class="profile-section">
+            <section class="profile-section">
                 <div class="profile-header">
                     <div class="profile-avatar">👤</div>
-                    <h2>Welcome User!</h2>
+                    <h2>Welcome!</h2>
+                    <p>Manage your account and preferences</p>
                 </div>
 
                 <div class="profile-menu">
                     <div class="menu-item">
-                        <span>📋 Booking History</span>
-                        <span class="arrow">→</span>
+                        <span>My Bookings</span>
+                        <span class="arrow">&gt;</span>
                     </div>
                     <div class="menu-item">
-                        <span>⭐ Rate & Review</span>
-                        <span class="arrow">→</span>
+                        <span>Payment Methods</span>
+                        <span class="arrow">&gt;</span>
                     </div>
                     <div class="menu-item">
-                        <span>🎁 Refer & Earn</span>
-                        <span class="arrow">→</span>
+                        <span>Notifications</span>
+                        <span class="arrow">&gt;</span>
                     </div>
                     <div class="menu-item">
-                        <span>❓ Help & Support</span>
-                        <span class="arrow">→</span>
-                    </div>
-                    <div class="menu-item">
-                        <span>📋 Terms & Conditions</span>
-                        <span class="arrow">→</span>
+                        <span>Help & Support</span>
+                        <span class="arrow">&gt;</span>
                     </div>
                 </div>
 
                 <div class="app-info">
-                    <p>Version 1.0.0</p>
-                    <p>© 2025 Shantai Cleaning Services</p>
+                    <p><strong>Version:</strong> 1.0.0</p>
+                    <p><strong>Service Area:</strong> Kolhapur, Ichalkaranji & Nearby Villages</p>
                 </div>
-            </div>
+            </section>
         </main>
     </div>
 
@@ -207,9 +228,9 @@
         <header class="app-header">
             <h1>Contact Us</h1>
         </header>
-        
+
         <main class="main-content">
-            <div class="contact-info">
+            <section class="contact-info">
                 <div class="company-details">
                     <h2>Shantai Cleaning Services</h2>
                     <p class="tagline">Cleanliness is our Responsibility - Your Health is our Priority!</p>
@@ -219,7 +240,7 @@
                     <a href="tel:9890929275" class="contact-btn call-btn">
                         <div class="contact-icon">📞</div>
                         <div class="contact-details">
-                            <strong>Call Now</strong>
+                            <strong>Call Us</strong>
                             <span>9890929275</span>
                         </div>
                     </a>
@@ -228,61 +249,54 @@
                         <div class="contact-icon">💬</div>
                         <div class="contact-details">
                             <strong>WhatsApp</strong>
-                            <span>Chat with us</span>
+                            <span>Chat with us instantly</span>
                         </div>
                     </a>
 
                     <a href="https://instagram.com/shantai_clining" class="contact-btn instagram-btn" target="_blank">
-                        <div class="contact-icon">📸</div>
+                        <div class="contact-icon">📱</div>
                         <div class="contact-details">
                             <strong>Instagram</strong>
                             <span>@shantai_clining</span>
                         </div>
                     </a>
-
-                    <div class="contact-btn email-btn">
-                        <div class="contact-icon">✉️</div>
-                        <div class="contact-details">
-                            <strong>Email</strong>
-                            <span>info@shantaicleaningservices.com</span>
-                        </div>
-                    </div>
                 </div>
 
                 <div class="service-area">
                     <h3>Service Areas</h3>
-                    <p>📍 Kolhapur, Ichalkaranji & Nearby Villages</p>
+                    <p>Kolhapur, Ichalkaranji & Nearby Villages</p>
                 </div>
 
                 <div class="working-hours">
                     <h3>Working Hours</h3>
-                    <p>Monday - Sunday: 9:00 AM - 7:00 PM</p>
+                    <p>Monday - Saturday: 9:00 AM - 7:00 PM<br>
+                       Sunday: Emergency services only</p>
                 </div>
-            </div>
+            </section>
         </main>
     </div>
 
     <!-- Bottom Navigation -->
     <nav class="bottom-nav">
-        <button class="nav-item active" data-screen="home-screen">
-            <span class="nav-icon">🏠</span>
-            <span class="nav-label">Home</span>
+        <button class="nav-item active" onclick="navigateToScreen('home-screen')">
+            <div class="nav-icon">🏠</div>
+            <div class="nav-label">Home</div>
         </button>
-        <button class="nav-item" data-screen="service-details-screen">
-            <span class="nav-icon">🧽</span>
-            <span class="nav-label">Services</span>
+        <button class="nav-item" onclick="navigateToScreen('service-details-screen')">
+            <div class="nav-icon">🛍️</div>
+            <div class="nav-label">Services</div>
         </button>
-        <button class="nav-item" data-screen="booking-screen">
-            <span class="nav-icon">📅</span>
-            <span class="nav-label">Book</span>
+        <button class="nav-item" onclick="navigateToScreen('booking-screen')">
+            <div class="nav-icon">📅</div>
+            <div class="nav-label">Book</div>
         </button>
-        <button class="nav-item" data-screen="profile-screen">
-            <span class="nav-icon">👤</span>
-            <span class="nav-label">Profile</span>
+        <button class="nav-item" onclick="navigateToScreen('profile-screen')">
+            <div class="nav-icon">👤</div>
+            <div class="nav-label">Profile</div>
         </button>
-        <button class="nav-item" data-screen="contact-screen">
-            <span class="nav-icon">📞</span>
-            <span class="nav-label">Contact</span>
+        <button class="nav-item" onclick="navigateToScreen('contact-screen')">
+            <div class="nav-icon">📞</div>
+            <div class="nav-label">Contact</div>
         </button>
     </nav>
 
@@ -290,14 +304,17 @@
     <div id="success-modal" class="modal hidden">
         <div class="modal-content">
             <div class="modal-header">
-                <h3>✅ Booking Confirmed!</h3>
+                <h3>Booking Confirmed! ✅</h3>
             </div>
             <div class="modal-body">
-                <p>Your booking has been confirmed. We will contact you shortly to confirm the details.</p>
-                <div id="booking-confirmation-details"></div>
+                <p>Thank you for choosing Shantai Cleaning Services!</p>
+                <p>Your booking has been confirmed. We will contact you shortly to finalize the details.</p>
+                <div id="booking-reference"></div>
             </div>
             <div class="modal-footer">
-                <button class="btn btn--primary btn--full-width" onclick="closeModal()">OK</button>
+                <button class="btn btn--primary btn--full-width" onclick="closeModal()">
+                    Great! Continue
+                </button>
             </div>
         </div>
     </div>
