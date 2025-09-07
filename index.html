@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shantai Cleaning Services</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1E3A8A">
+    <meta name="description" content="Professional cleaning services in Kolhapur, Ichalkaranji & nearby villages">
+</head>
+<body>
+    <!-- Splash Screen -->
+    <div id="splash-screen" class="screen active">
+        <div class="splash-content">
+            <div class="logo-container">
+                <div class="logo">🧽</div>
+                <h1 class="company-name">Shantai Cleaning Services</h1>
+                <p class="tagline">Cleanliness is our Responsibility<br>Your Health is our Priority!</p>
+            </div>
+            <div class="loading-spinner"></div>
+        </div>
+    </div>
+
+    <!-- Home Screen -->
+    <div id="home-screen" class="screen">
+        <header class="app-header">
+            <h1>Shantai Cleaning</h1>
+            <div class="location">📍 Kolhapur, Ichalkaranji & Nearby Villages</div>
+        </header>
+        
+        <main class="main-content">
+            <section class="welcome-section">
+                <h2>Choose Your Service</h2>
+                <p>Professional cleaning services at your doorstep</p>
+            </section>
+
+            <section class="services-grid">
+                <div class="service-card" data-service="residential">
+                    <div class="service-icon">🏠</div>
+                    <h3>Residential Cleaning</h3>
+                    <p>House cleaning & sanitization</p>
+                    <div class="price-range">₹500 - ₹2000</div>
+                </div>
+
+                <div class="service-card" data-service="office">
+                    <div class="service-icon">🏢</div>
+                    <h3>Office Cleaning</h3>
+                    <p>Commercial space cleaning</p>
+                    <div class="price-range">₹1000 - ₹5000</div>
+                </div>
+
+                <div class="service-card" data-service="deepCleaning">
+                    <div class="service-icon">🧽</div>
+                    <h3>Deep Cleaning</h3>
+                    <p>Comprehensive cleaning packages</p>
+                    <div class="price-range">₹1500 - ₹3000</div>
+                </div>
+
+                <div class="service-card" data-service="waterTank">
+                    <div class="service-icon">💧</div>
+                    <h3>Water Tank Cleaning</h3>
+                    <p>Chemical-free tank cleaning</p>
+                    <div class="price-range">₹800 - ₹1500</div>
+                </div>
+
+                <div class="service-card" data-service="window">
+                    <div class="service-icon">🪟</div>
+                    <h3>Window Cleaning</h3>
+                    <p>Interior & exterior windows</p>
+                    <div class="price-range">₹300 - ₹1000</div>
+                </div>
+            </section>
+
+            <section class="features-section">
+                <h3>Why Choose Us?</h3>
+                <div class="features-list">
+                    <div class="feature">✅ Professional Excellence</div>
+                    <div class="feature">🌿 Eco-friendly Products</div>
+                    <div class="feature">👥 Trained Professionals</div>
+                    <div class="feature">⚡ Same-day Service Available</div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Service Details Screen -->
+    <div id="service-details-screen" class="screen">
+        <header class="app-header with-back">
+            <button class="back-btn" onclick="showScreen('home-screen')">←</button>
+            <h1 id="service-title">Service Details</h1>
+        </header>
+        
+        <main class="main-content">
+            <div id="sub-services-list" class="sub-services">
+                <!-- Dynamically populated -->
+            </div>
+            
+            <div class="selected-services">
+                <h3>Selected Services</h3>
+                <div id="selected-services-list"></div>
+                <div class="total-estimate">
+                    <strong>Estimated Total: <span id="total-price">₹0</span></strong>
+                </div>
+                <button class="btn btn--primary btn--full-width" onclick="proceedToBooking()">Proceed to Book</button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Booking Screen -->
+    <div id="booking-screen" class="screen">
+        <header class="app-header with-back">
+            <button class="back-btn" onclick="goBackFromBooking()">←</button>
+            <h1>Book Service</h1>
+        </header>
+        
+        <main class="main-content">
+            <form id="booking-form" class="booking-form">
+                <div class="form-group">
+                    <label class="form-label">Select Date</label>
+                    <input type="date" class="form-control" id="booking-date" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Select Time Slot</label>
+                    <div class="time-slots" id="time-slots">
+                        <!-- Dynamically populated -->
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Your Name</label>
+                    <input type="text" class="form-control" id="customer-name" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Phone Number</label>
+                    <input type="tel" class="form-control" id="customer-phone" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Complete Address</label>
+                    <textarea class="form-control" id="customer-address" rows="3" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Special Instructions (Optional)</label>
+                    <textarea class="form-control" id="special-instructions" rows="2"></textarea>
+                </div>
+
+                <div class="booking-summary">
+                    <h3>Booking Summary</h3>
+                    <div id="booking-summary-details"></div>
+                </div>
+
+                <button type="submit" class="btn btn--primary btn--full-width">Confirm Booking</button>
+            </form>
+        </main>
+    </div>
+
+    <!-- Profile Screen -->
+    <div id="profile-screen" class="screen">
+        <header class="app-header">
+            <h1>Profile</h1>
+        </header>
+        
+        <main class="main-content">
+            <div class="profile-section">
+                <div class="profile-header">
+                    <div class="profile-avatar">👤</div>
+                    <h2>Welcome User!</h2>
+                </div>
+
+                <div class="profile-menu">
+                    <div class="menu-item">
+                        <span>📋 Booking History</span>
+                        <span class="arrow">→</span>
+                    </div>
+                    <div class="menu-item">
+                        <span>⭐ Rate & Review</span>
+                        <span class="arrow">→</span>
+                    </div>
+                    <div class="menu-item">
+                        <span>🎁 Refer & Earn</span>
+                        <span class="arrow">→</span>
+                    </div>
+                    <div class="menu-item">
+                        <span>❓ Help & Support</span>
+                        <span class="arrow">→</span>
+                    </div>
+                    <div class="menu-item">
+                        <span>📋 Terms & Conditions</span>
+                        <span class="arrow">→</span>
+                    </div>
+                </div>
+
+                <div class="app-info">
+                    <p>Version 1.0.0</p>
+                    <p>© 2025 Shantai Cleaning Services</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Contact Screen -->
+    <div id="contact-screen" class="screen">
+        <header class="app-header">
+            <h1>Contact Us</h1>
+        </header>
+        
+        <main class="main-content">
+            <div class="contact-info">
+                <div class="company-details">
+                    <h2>Shantai Cleaning Services</h2>
+                    <p class="tagline">Cleanliness is our Responsibility - Your Health is our Priority!</p>
+                </div>
+
+                <div class="contact-methods">
+                    <a href="tel:9890929275" class="contact-btn call-btn">
+                        <div class="contact-icon">📞</div>
+                        <div class="contact-details">
+                            <strong>Call Now</strong>
+                            <span>9890929275</span>
+                        </div>
+                    </a>
+
+                    <a href="https://wa.me/919890929275" class="contact-btn whatsapp-btn" target="_blank">
+                        <div class="contact-icon">💬</div>
+                        <div class="contact-details">
+                            <strong>WhatsApp</strong>
+                            <span>Chat with us</span>
+                        </div>
+                    </a>
+
+                    <a href="https://instagram.com/shantai_clining" class="contact-btn instagram-btn" target="_blank">
+                        <div class="contact-icon">📸</div>
+                        <div class="contact-details">
+                            <strong>Instagram</strong>
+                            <span>@shantai_clining</span>
+                        </div>
+                    </a>
+
+                    <div class="contact-btn email-btn">
+                        <div class="contact-icon">✉️</div>
+                        <div class="contact-details">
+                            <strong>Email</strong>
+                            <span>info@shantaicleaningservices.com</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="service-area">
+                    <h3>Service Areas</h3>
+                    <p>📍 Kolhapur, Ichalkaranji & Nearby Villages</p>
+                </div>
+
+                <div class="working-hours">
+                    <h3>Working Hours</h3>
+                    <p>Monday - Sunday: 9:00 AM - 7:00 PM</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <button class="nav-item active" data-screen="home-screen">
+            <span class="nav-icon">🏠</span>
+            <span class="nav-label">Home</span>
+        </button>
+        <button class="nav-item" data-screen="service-details-screen">
+            <span class="nav-icon">🧽</span>
+            <span class="nav-label">Services</span>
+        </button>
+        <button class="nav-item" data-screen="booking-screen">
+            <span class="nav-icon">📅</span>
+            <span class="nav-label">Book</span>
+        </button>
+        <button class="nav-item" data-screen="profile-screen">
+            <span class="nav-icon">👤</span>
+            <span class="nav-label">Profile</span>
+        </button>
+        <button class="nav-item" data-screen="contact-screen">
+            <span class="nav-icon">📞</span>
+            <span class="nav-label">Contact</span>
+        </button>
+    </nav>
+
+    <!-- Success Modal -->
+    <div id="success-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>✅ Booking Confirmed!</h3>
+            </div>
+            <div class="modal-body">
+                <p>Your booking has been confirmed. We will contact you shortly to confirm the details.</p>
+                <div id="booking-confirmation-details"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn--primary btn--full-width" onclick="closeModal()">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
